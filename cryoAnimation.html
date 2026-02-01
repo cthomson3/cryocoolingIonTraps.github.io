@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cryocooling RFQ Simulation</title>
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.6.0/lib/p5.min.js"></script>
+  <style>
+    body { font-family: Arial; text-align: center; }
+    #slider { width: 300px; }
+    button { margin-top: 10px; }
+  </style>
+</head>
+
+<body>
+  <h1>Cryocooling Ion Traps: How Ions Move at Different Temperatures</h1>
+  <p>Temperature: <span id="tempDisplay">300</span> K</p>
+
+  <input type="range" id="slider" min="4" max="300" value="300">
+  <br>
+  <button id="resetBtn">Reset ion positions</button>
+
+  <div id="explanation">Ions are moving fast and the trap is unstable.</div>
+
+  <script>
+    let ions = [];
+    let numIons = 20;
+    let tempSlider;
+    let resetButton;
+    const ionRadius = 7.5;
+
+    function setup() {
+      createCanvas(600, 400);
+
+      for (let i = 0; i < numIons; i++) {
+        ions.push({
+          x: random(width),
+          y: random(height),
+          vx: 0,
+          vy: 0
+        });
+      }
+
+      tempSlider = select('#slider');
+      tempSlider.input(updateExplanation);
+
+      resetButton = select('#resetBtn');
+      resetButton.mousePressed(resetPositions);
+    }
+
+    function draw() {
+      background(230);
+      let temp = tempSlider.value();
+      document.getElementById('tempDisplay').innerText = temp;
+
+      for (let ion of ions) {
+
+        // Random motion scaled by temperature
+        let amplitude = map(temp, 4, 300, 0.5, 5);
+        ion.vx = random(-amplitude, amplitude);
+        ion.vy = random(-amplitude, amplitude);
+
+        ion.x += ion.vx;
+        ion.y += ion.vy;
+
+        // Reflect from walls instead of sticking
+        if (ion.x < ionRadius || ion.x > width - ionRadius) {
+          ion.vx *= -1;
+          ion.x = constrain(ion.x, ionRadius, width - ionRadius);
+        }
+
+        if (ion.y < ionRadius || ion.y > height - ionRadius) {
+          ion.vy *= -1;
+          ion.y = constrain(ion.y, ionRadius, height - ionRadius);
+        }
+
+        fill(0, 0, 255);
+        noStroke();
+        ellipse(ion.x, ion.y, 15, 15);
+      }
+    }
+
+    function resetPositions() {
+      for (let ion of ions) {
+        ion.x = random(width);
+        ion.y = random(height);
+        // velocities intentionally unchanged
+      }
+    }
+
+    function updateExplanation() {
+      let t = tempSlider.value();
+      if (t > 100) {
+        document.getElementById('explanation').innerText =
+          "Ions are moving fast and the trap is unstable.";
+      } else {
+        document.getElementById('explanation').innerText =
+          "Ions settle into stable positions at low temperature.";
+      }
+    }
+  </script>
+</body>
+</html>
