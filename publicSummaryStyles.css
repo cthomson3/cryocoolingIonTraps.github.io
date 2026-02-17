@@ -1,0 +1,96 @@
+/* ===== Global ===== */
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  color: #041E42;
+  text-align: center;
+  margin: 0;
+}
+
+/* ===== Header ===== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #041E42; /* Edinburgh Blue */
+  padding: 15px 20px;
+}
+
+/* Logo image */
+.logo {
+  height: 50px;
+  width: auto;
+  margin-right: 15px;
+}
+
+
+/* Navigation container */
+.header-right {
+  display: flex;
+  gap: 10px;
+}
+
+/* Navigation links */
+.header-right a {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 17px;
+  padding: 10px 14px;
+  border-radius: 4px;
+}
+
+/* Hover effect */
+.header-right a:hover {
+  background-color: #003865;
+}
+
+/* Active link */
+.header-right a.active {
+  background-color: #ffffff;
+  color: #041E42;
+}
+
+/* ===== Main Content ===== */
+
+h1 {
+  color: #041E42;
+  margin-top: 30px;
+}
+
+p {
+  color: #003865;
+}
+
+#slider {
+  width: 300px;
+}
+
+#explanation {
+  margin-top: 15px;
+  font-size: 16px;
+  color: #003865;
+}
+
+/* Canvas container */
+#canvas-container {
+  margin: 30px auto;
+  width: fit-content;
+  background-color: #F5F5F5;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+/* ===== Responsive ===== */
+
+@media (max-width: 500px) {
+  .header {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .header-right {
+    flex-direction: column;
+  }
+}
